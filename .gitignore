@@ -1,0 +1,38 @@
+﻿# Python / Django
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.log
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# Database / local runtime
+*.sqlite3
+BACKEND/db.sqlite3
+BACKEND/staticfiles/
+
+# Local uploads generated during development
+# Keep media out of GitHub unless you intentionally want demo assets tracked.
+BACKEND/media/
+
+# Tool/cache outputs
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+diagnostic_extract/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

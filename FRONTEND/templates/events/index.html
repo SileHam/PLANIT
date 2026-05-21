@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}&Eacute;v&eacute;nements{% endblock %}
+{% block content %}
+{% with hero_event=evenements.0 %}
+<section class="page-hero home-hero mb-4" {% if hero_event.banniere %}style="background-image: linear-gradient(90deg, rgba(15, 76, 117, 0.86), rgba(15, 76, 117, 0.42)), url('{{ hero_event.banniere.url }}');"{% endif %}>
+  <div class="home-hero-content">
+    <p class="eyebrow">PLANIT</p>
+    <h1>Trouvez et g&eacute;rez les meilleurs &eacute;v&eacute;nements</h1>
+    <p class="text-muted mb-4">Catalogue public, inscriptions et confirmations.</p>
+    <a class="btn btn-primary" href="#events-list"><i class="bi bi-calendar-event"></i> Voir les &eacute;v&eacute;nements</a>
+  </div>
+</section>
+{% endwith %}
+
+<section class="home-stats row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card stat-card home-stat-card">
+      <div class="card-body"><span>&Eacute;v&eacute;nements actifs</span><strong>{{ stats_accueil.total_evenements }}</strong></div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card stat-card home-stat-card">
+      <div class="card-body"><span>Inscriptions</span><strong>{{ stats_accueil.total_inscriptions }}</strong></div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card stat-card home-stat-card">
+      <div class="card-body"><span>Places disponibles</span><strong>{{ stats_accueil.places_disponibles }}</strong></div>
+    </div>
+  </div>
+</section>
+
+<form class="filter-bar mb-4" method="get">
+  <div><input class="form-control" name="q" value="{{ recherche }}" placeholder="Rechercher un &eacute;v&eacute;nement"></div>
+  <div>
+    <select class="form-select" name="categorie" aria-label="Filtrer par categorie">
+      <option value="">Toutes les cat&eacute;gories</option>
+      {% for item in categories %}
+        <option value="{{ item }}" {% if categorie == item %}selected{% endif %}>{{ item }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div><input class="form-control" name="lieu" value="{{ lieu }}" placeholder="Lieu"></div>
+  <div><input class="form-control" type="date" name="date" value="{{ date }}"></div>
+  <div class="form-check filter-check">
+    <input class="form-check-input" type="checkbox" name="disponibles" value="1" id="disponibles" {% if disponibles %}checked{% endif %}>
+    <label class="form-check-label" for="disponibles">Places disponibles</label>
+  </div>
+  <button class="btn btn-primary" type="submit"><i class="bi bi-funnel"></i> Filtrer</button>
+  {% if recherche or categorie or lieu or date or disponibles %}
+    <a class="btn btn-outline-secondary" href="{% url 'events:index' %}"><i class="bi bi-arrow-counterclockwise"></i> R&eacute;initialiser</a>
+  {% endif %}
+</form>
+
+<div class="row g-3" id="events-list">
+  {% for evenement in evenements %}
+    <div class="col-sm-6 col-lg-4 col-xl-3">
+      <div class="card event-card h-100 shadow-sm">
+        {% if evenement.banniere %}
+          <img src="{{ evenement.banniere.url }}" class="card-img-top event-img" alt="{{ evenement.titre }}" loading="lazy">
+        {% else %}
+          <div class="event-img event-img-placeholder"></div>
+        {% endif %}
+        <div class="card-body d-flex flex-column">
+          <div class="d-flex justify-content-between gap-2 mb-2">
+            <span class="badge text-bg-light">{{ evenement.categorie }}</span>
+          </div>
+          <h2 class="h6">{{ evenement.titre }}</h2>
+          <p class="event-meta mb-2">{{ evenement.date_debut|date:"d/m/Y H:i" }} - {{ evenement.lieu }}</p>
+          <p class="card-text text-truncate-3">{{ evenement.description }}</p>
+          <div class="mt-auto">
+            <div class="d-flex justify-content-between small mb-1">
+              <span>{{ evenement.places_restantes }} places restantes</span>
+              <span>{{ evenement.pourcentage_remplissage }}%</span>
+            </div>
+            <div class="progress mb-3" role="progressbar">
+              <div class="progress-bar" style="width: {{ evenement.pourcentage_remplissage }}%"></div>
+            </div>
+            <div class="d-flex gap-2">
+              <a class="btn btn-outline-primary flex-fill" href="{% url 'events:detail' evenement.pk %}"><i class="bi bi-eye"></i> D&eacute;tail</a>
+              {% if not user.is_authenticated or user.est_participant %}
+                {% if evenement.places_restantes > 0 %}
+                  <a class="btn btn-primary flex-fill" href="{% url 'events:detail' evenement.pk %}"><i class="bi bi-ticket-perforated"></i> S'inscrire</a>
+                {% else %}
+                  <button class="btn btn-secondary flex-fill" disabled>Complet</button>
+                {% endif %}
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12"><div class="empty-state">Aucun &eacute;v&eacute;nement trouv&eacute;.</div></div>
+  {% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+  <nav class="mt-4" aria-label="Pagination evenements">
+    <ul class="pagination justify-content-center">
+      {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?{{ pagination_query }}page={{ page_obj.previous_page_number }}">Pr&eacute;c&eacute;dent</a>
+        </li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">Pr&eacute;c&eacute;dent</span></li>
+      {% endif %}
+
+      {% for num in page_obj.paginator.page_range %}
+        <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+          <a class="page-link" href="?{{ pagination_query }}page={{ num }}">{{ num }}</a>
+        </li>
+      {% endfor %}
+
+      {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?{{ pagination_query }}page={{ page_obj.next_page_number }}">Suivant</a>
+        </li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">Suivant</span></li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}
+{% endblock %}

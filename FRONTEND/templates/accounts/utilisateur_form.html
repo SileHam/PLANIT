@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ titre }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <p class="eyebrow">Administration</p>
+        <h1 class="h3 mb-4">{{ titre }}</h1>
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          {% include "partials/form_errors.html" %}
+          <div class="row g-3">
+            {% for field in form %}
+              <div class="{% if field.name == 'is_active' %}col-12{% else %}col-md-6{% endif %}">
+                {% if field.name == 'is_active' %}
+                  <div class="form-check mt-4">
+                    {{ field }}
+                    <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                  </div>
+                {% else %}
+                  <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                  {{ field }}
+                {% endif %}
+                {% if field.errors %}
+                  <div class="text-danger small mt-1">{{ field.errors }}</div>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+            <a class="btn btn-outline-secondary" href="{% url 'accounts:utilisateurs' %}">Annuler</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

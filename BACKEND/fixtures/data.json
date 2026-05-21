@@ -1,0 +1,240 @@
+[
+  {
+    "model": "accounts.customuser",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$xVErHBOXeqwfJrxGvNgjeY$ytRwy3JdZy3YCOWaHxboRSTf3KMtSxs/XTOgw3znWQg=",
+      "last_login": null,
+      "is_superuser": true,
+      "username": "admin",
+      "first_name": "Admin",
+      "last_name": "Plateforme",
+      "email": "admin@example.com",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2026-04-20T09:00:00Z",
+      "role": "admin",
+      "telephone": "0600000000",
+      "photo": "",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.customuser",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$xVErHBOXeqwfJrxGvNgjeY$ytRwy3JdZy3YCOWaHxboRSTf3KMtSxs/XTOgw3znWQg=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "organizer1",
+      "first_name": "Nadia",
+      "last_name": "Bennani",
+      "email": "nadia@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-04-20T09:00:00Z",
+      "role": "organisateur",
+      "telephone": "0611111111",
+      "photo": "",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.customuser",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$xVErHBOXeqwfJrxGvNgjeY$ytRwy3JdZy3YCOWaHxboRSTf3KMtSxs/XTOgw3znWQg=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "organizer2",
+      "first_name": "Youssef",
+      "last_name": "Alaoui",
+      "email": "youssef@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-04-20T09:00:00Z",
+      "role": "organisateur",
+      "telephone": "0622222222",
+      "photo": "",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.customuser",
+    "pk": 4,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$xVErHBOXeqwfJrxGvNgjeY$ytRwy3JdZy3YCOWaHxboRSTf3KMtSxs/XTOgw3znWQg=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "participant1",
+      "first_name": "Sara",
+      "last_name": "El Amrani",
+      "email": "sara@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-04-20T09:00:00Z",
+      "role": "participant",
+      "telephone": "0633333333",
+      "photo": "",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.customuser",
+    "pk": 5,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$xVErHBOXeqwfJrxGvNgjeY$ytRwy3JdZy3YCOWaHxboRSTf3KMtSxs/XTOgw3znWQg=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "participant2",
+      "first_name": "Mehdi",
+      "last_name": "Fassi",
+      "email": "mehdi@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-04-20T09:00:00Z",
+      "role": "participant",
+      "telephone": "0644444444",
+      "photo": "",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "events.evenement",
+    "pk": 1,
+    "fields": {
+      "titre": "Casablanca Tech Summit 2026",
+      "description": "Conference professionnelle autour de Django, cloud, data et produits numeriques.",
+      "categorie": "Tech",
+      "date_debut": "2026-06-10T09:00:00Z",
+      "date_fin": "2026-06-10T17:00:00Z",
+      "lieu": "Casablanca Technopark",
+      "capacite_max": 120,
+      "places_restantes": 119,
+      "est_public": true,
+      "banniere": "",
+      "organisateur": 2,
+      "date_creation": "2026-04-21T09:00:00Z",
+      "date_modification": "2026-04-21T09:00:00Z",
+      "statut": "actif"
+    }
+  },
+  {
+    "model": "events.evenement",
+    "pk": 2,
+    "fields": {
+      "titre": "Startup Pitch Night Casablanca",
+      "description": "Soiree de pitch pour startups, investisseurs et etudiants entrepreneurs.",
+      "categorie": "Startup",
+      "date_debut": "2026-06-18T18:00:00Z",
+      "date_fin": "2026-06-18T21:00:00Z",
+      "lieu": "Casablanca Finance City",
+      "capacite_max": 80,
+      "places_restantes": 80,
+      "est_public": true,
+      "banniere": "",
+      "organisateur": 2,
+      "date_creation": "2026-04-21T09:00:00Z",
+      "date_modification": "2026-04-21T09:00:00Z",
+      "statut": "actif"
+    }
+  },
+  {
+    "model": "events.evenement",
+    "pk": 3,
+    "fields": {
+      "titre": "UX Design Workshop Casa",
+      "description": "Atelier pratique sur l'experience utilisateur, Bootstrap et interfaces accessibles.",
+      "categorie": "Design",
+      "date_debut": "2026-07-02T14:00:00Z",
+      "date_fin": "2026-07-02T18:00:00Z",
+      "lieu": "Maarif, Casablanca",
+      "capacite_max": 40,
+      "places_restantes": 39,
+      "est_public": true,
+      "banniere": "",
+      "organisateur": 3,
+      "date_creation": "2026-04-21T09:00:00Z",
+      "date_modification": "2026-04-21T09:00:00Z",
+      "statut": "actif"
+    }
+  },
+  {
+    "model": "events.evenement",
+    "pk": 4,
+    "fields": {
+      "titre": "Cybersecurity Awareness Day",
+      "description": "Journee de sensibilisation aux risques cyber, bonnes pratiques et securite applicative.",
+      "categorie": "Cybersecurity",
+      "date_debut": "2026-07-15T09:30:00Z",
+      "date_fin": "2026-07-15T16:30:00Z",
+      "lieu": "Universite Hassan II, Casablanca",
+      "capacite_max": 100,
+      "places_restantes": 100,
+      "est_public": true,
+      "banniere": "",
+      "organisateur": 3,
+      "date_creation": "2026-04-21T09:00:00Z",
+      "date_modification": "2026-04-21T09:00:00Z",
+      "statut": "actif"
+    }
+  },
+  {
+    "model": "events.evenement",
+    "pk": 5,
+    "fields": {
+      "titre": "AI For Business Webinar",
+      "description": "Webinar sur les usages concrets de l'IA pour automatiser et ameliorer les processus metier.",
+      "categorie": "AI",
+      "date_debut": "2026-07-25T17:00:00Z",
+      "date_fin": "2026-07-25T19:00:00Z",
+      "lieu": "En ligne",
+      "capacite_max": 300,
+      "places_restantes": 300,
+      "est_public": true,
+      "banniere": "",
+      "organisateur": 2,
+      "date_creation": "2026-04-21T09:00:00Z",
+      "date_modification": "2026-04-21T09:00:00Z",
+      "statut": "actif"
+    }
+  },
+  {
+    "model": "events.inscription",
+    "pk": 1,
+    "fields": {
+      "participant": 4,
+      "evenement": 1,
+      "statut": "confirmee",
+      "date_inscription": "2026-04-25T10:00:00Z",
+      "notes": "Besoin d'une attestation de presence."
+    }
+  },
+  {
+    "model": "events.inscription",
+    "pk": 2,
+    "fields": {
+      "participant": 5,
+      "evenement": 3,
+      "statut": "confirmee",
+      "date_inscription": "2026-04-25T11:00:00Z",
+      "notes": ""
+    }
+  },
+  {
+    "model": "events.notification",
+    "pk": 1,
+    "fields": {
+      "destinataire": 4,
+      "evenement": 1,
+      "message": "Votre inscription a Casablanca Tech Summit 2026 est confirmee.",
+      "est_lue": false,
+      "date_envoi": "2026-04-25T10:00:00Z"
+    }
+  }
+]
